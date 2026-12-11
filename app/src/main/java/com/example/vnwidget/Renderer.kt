@@ -867,7 +867,7 @@ object Renderer {
             }
         }
 
-        var wIconTxt = ""
+        var wIconRes = 0
         var wTempTxt = ""
         var wDescTxt: String
         var wLocTxt = "\uD83D\uDCCD $locShort"
@@ -884,7 +884,7 @@ object Renderer {
                 val code = cur.getInt("weather_code")
                 val pop0 = daily.getJSONArray("precipitation_probability_max").optInt(todayIdx)
 
-                wIconTxt = Weather.icon(code)
+                wIconRes = Weather.iconRes(code)
                 wTempTxt = "${cur.getDouble("temperature_2m").roundToLong()}\u00B0"
                 wDescTxt = "${Weather.desc(code)} \u2022 \uD83D\uDCA7$pop0%"
 
@@ -910,7 +910,7 @@ object Renderer {
                 wDescTxt = "L\u1ED7i d\u1EEF li\u1EC7u th\u1EDDi ti\u1EBFt"
             }
         } else if (useFallback) {
-            wIconTxt = "\u2601\uFE0F"
+            wIconRes = R.drawable.ic_wx_partly
             wTempTxt = "19\u00B0"
             wDescTxt = "Nhi\u1EC1u m\u00E2y \u2022 \uD83D\uDCA745%"
             wLocTxt = "\uD83D\uDCCD $locShort \u2022 UV 3"
@@ -979,7 +979,7 @@ object Renderer {
                 val lunarH = if (opts.showLunar) (11f * sc * 1.24f + 7f) else 0f
                 val leftH = clockH + dateH + lunarH
 
-                val tempH = max(st.tempSp * tempMul, 26f * sc) * 1.12f
+                val tempH = max(st.tempSp * tempMul, 30f * sc) * 1.12f
                 val descH = 11.5f * sc * 1.24f + 1f
                 val locH = 10.5f * sc * 1.24f + 1f
                 val extraH = if (extraLines > 0) (9.5f * sc * 1.24f * extraLines + 2f) else 0f
@@ -987,9 +987,9 @@ object Renderer {
 
                 val weekH = if (opts.showWeek) {
                     if (hasWeekWeather) {
-                        10f + (9.5f * 1.22f + 14.5f * 1.20f + 14.0f * 1.32f + 9.0f * 1.22f) * sc
+                        10f + (9.0f * 1.22f + 14.0f * 1.20f + 20.0f + 9.0f * 1.22f) * sc
                     } else {
-                        10f + (9.5f * 1.22f + 14.5f * 1.20f) * sc
+                        10f + (9.0f * 1.22f + 14.0f * 1.20f) * sc
                     }
                 } else {
                     0f
@@ -1029,7 +1029,7 @@ object Renderer {
             val lunarH = if (opts.showLunar) (11f * finalSc * 1.18f + 7f) else 0f
             val leftH = clockH + dateH + lunarH
 
-            val tempH = max(st.tempSp * tempMul * fitScale, 26f * finalSc) * 1.08f
+            val tempH = max(st.tempSp * tempMul * fitScale, 30f * finalSc) * 1.08f
             val descH = 11.5f * finalSc * 1.18f + 1f
             val locH = 10.5f * finalSc * 1.18f + 1f
             val extraH = if (extraLines > 0) (9.5f * finalSc * 1.18f * extraLines + 1f) else 0f
@@ -1045,9 +1045,9 @@ object Renderer {
             val baseCellPadV = if (opts.showWeek) 2f else 0f
             val baseWeekTextH = if (opts.showWeek) {
                 if (hasWeekWeather) {
-                    (9.5f * 1.16f + 14.5f * 1.15f + 14.0f * 1.25f + 9.0f * 1.16f) * finalSc
+                    (9.0f * 1.16f + 14.0f * 1.15f + 9.0f * 1.16f) * finalSc + (20.0f * finalSc).coerceIn(16f, 24f)
                 } else {
-                    (9.5f * 1.16f + 14.5f * 1.15f) * finalSc
+                    (9.0f * 1.16f + 14.0f * 1.15f) * finalSc
                 }
             } else {
                 0f
@@ -1089,6 +1089,13 @@ object Renderer {
         fun t(viewId: Int, col: Int, dpVal: Float) {
             rv.setTextColor(viewId, col)
             setDpText(viewId, dpVal * effSc)
+        }
+
+        fun setIconSize(viewId: Int, dpVal: Float) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                rv.setViewLayoutWidth(viewId, dpVal, TypedValue.COMPLEX_UNIT_DIP)
+                rv.setViewLayoutHeight(viewId, dpVal, TypedValue.COMPLEX_UNIT_DIP)
+            }
         }
 
         val bgSpec = bgSize(kind)
@@ -1155,12 +1162,12 @@ object Renderer {
                 val extraW = extraText.split("\n").maxOfOrNull { it.length }?.let {
                     it * (9.5f * effSc) * 0.54f
                 } ?: 0f
-                val tempRowW = (st.tempSp * tempMul * fitScale) * 2.4f + 26f * effSc
+                val tempRowW = (st.tempSp * tempMul * fitScale) * 2.4f + 30f * effSc
                 val rightEstW = max(max(descW, locW), max(extraW, tempRowW))
                 (effW - padH * 2 - 8 - rightEstW).coerceAtLeast(92f)
             } else {
                 val clockW = st.clockSp * clockMul * fitScale * 3.1f
-                val weatherW = st.tempSp * tempMul * fitScale * 2.2f + 26f * fitScale
+                val weatherW = st.tempSp * tempMul * fitScale * 2.2f + 24f * fitScale
                 (effW - 40 - clockW - weatherW).coerceAtLeast(80f)
             }
 
@@ -1196,16 +1203,14 @@ object Renderer {
         if (isTall) {
             vis(R.id.week_area, opts.showWeek)
             if (opts.showWeek) {
-                val fallbackIcons = listOf(
-                    "\u2601\uFE0F", "\u26C5", "\uD83C\uDF27\uFE0F",
-                    "\u2601\uFE0F", "\u26C5", "\u2600\uFE0F", "\u2600\uFE0F"
-                )
+                val fallbackWeekCodes = intArrayOf(3, 2, 61, 3, 2, 0, 0)
                 val fallbackTemps = listOf(
                     "18-22\u00B0", "19-23\u00B0", "17-21\u00B0",
                     "18-22\u00B0", "19-24\u00B0", "20-25\u00B0", "21-26\u00B0"
                 )
                 val cellPadPx = dpPxF(weekCellPadV)
                 val lineGapPx = dpPxF(weekLineGap)
+                val weekIconDp = (20f * effSc).coerceIn(16f, 24f)
 
                 for (i in 0 until 7) {
                     val dCal = weekStart.clone() as Calendar
@@ -1237,8 +1242,8 @@ object Renderer {
                     }
                     val tCol = if (isToday) Color.WHITE else subCol
 
-                    t(wId, wCol, 9.5f)
-                    t(dId, dCol, 14.5f)
+                    t(wId, wCol, 9.0f)
+                    t(dId, dCol, 14.0f)
 
                     val dIdx = dailyIndex[isoDate(dCal)]
                     if (wDaily != null && dIdx != null) {
@@ -1246,8 +1251,8 @@ object Renderer {
                         val mins = wDaily.optJSONArray("temperature_2m_min")
                         val maxs = wDaily.optJSONArray("temperature_2m_max")
                         if (codes != null && dIdx < codes.length() && !codes.isNull(dIdx)) {
-                            rv.setTextViewText(lId, Weather.icon(codes.getInt(dIdx)))
-                            t(lId, dCol, 14f)
+                            rv.setImageViewResource(lId, Weather.iconRes(codes.getInt(dIdx)))
+                            setIconSize(lId, weekIconDp)
                             vis(lId, true)
                         } else {
                             vis(lId, false)
@@ -1264,8 +1269,8 @@ object Renderer {
                             vis(tId, false)
                         }
                     } else if (useFallback) {
-                        rv.setTextViewText(lId, fallbackIcons[i])
-                        t(lId, dCol, 14f)
+                        rv.setImageViewResource(lId, Weather.iconRes(fallbackWeekCodes[i]))
+                        setIconSize(lId, weekIconDp)
                         vis(lId, true)
                         rv.setTextViewText(tId, fallbackTemps[i])
                         t(tId, tCol, 9f)
@@ -1278,18 +1283,18 @@ object Renderer {
                     val cellId = WEEK_CELL_IDS[i]
                     rv.setInt(cellId, "setBackgroundResource", if (isToday) accRes else 0)
                     rv.setViewPadding(cellId, 0, cellPadPx, 0, cellPadPx)
-                    rv.setViewPadding(dId, 0, lineGapPx, 0, 0)
-                    rv.setViewPadding(lId, 0, lineGapPx, 0, 0)
+                    rv.setViewPadding(dId, 0, lineGapPx, 0, lineGapPx)
+                    rv.setViewPadding(lId, 0, 0, 0, 0)
                     rv.setViewPadding(tId, 0, lineGapPx, 0, 0)
                 }
 
                 val weekAvailW = (effW - padH * 2).coerceAtLeast(160).toFloat()
                 val estWeekH = if (hasWeekWeather) {
                     weekPadV * 2f + weekCellPadV * 2f + weekLineGap * 3f +
-                        (9.5f * 1.16f + 14.5f * 1.15f + 14.0f * 1.25f + 9.0f * 1.16f) * effSc
+                        (9.0f * 1.16f + 14.0f * 1.15f + 9.0f * 1.16f) * effSc + weekIconDp
                 } else {
                     weekPadV * 2f + weekCellPadV * 2f + weekLineGap +
-                        (9.5f * 1.16f + 14.5f * 1.15f) * effSc
+                        (9.0f * 1.16f + 14.0f * 1.15f) * effSc
                 }
                 val weekBmpW = 640
                 val weekBmpH = (weekBmpW.toFloat() * estWeekH / weekAvailW).toInt().coerceIn(72, 240)
@@ -1304,16 +1309,19 @@ object Renderer {
         }
 
         val iconDp = when (kind) {
-            "2x1" -> 16f * fitScale
-            "4x1" -> 20f * fitScale
-            "4x2" -> 26f * effSc
-            else -> 26f * effSc
+            "2x1" -> (18f * fitScale).coerceIn(15f, 22f)
+            "4x1" -> (22f * fitScale).coerceIn(18f, 26f)
+            else -> (30f * effSc).coerceIn(24f, 36f)
         }
-        setDpText(R.id.w_icon, iconDp)
+        if (wIconRes != 0) {
+            rv.setImageViewResource(R.id.w_icon, wIconRes)
+            setIconSize(R.id.w_icon, iconDp)
+            vis(R.id.w_icon, true)
+        } else {
+            vis(R.id.w_icon, false)
+        }
         setDpText(R.id.w_temp, st.tempSp.toFloat() * tempMul * fitScale)
         rv.setTextColor(R.id.w_temp, st.temp)
-        rv.setTextColor(R.id.w_icon, st.temp)
-        rv.setTextViewText(R.id.w_icon, wIconTxt)
         rv.setTextViewText(R.id.w_temp, wTempTxt)
 
         if (isTall) {

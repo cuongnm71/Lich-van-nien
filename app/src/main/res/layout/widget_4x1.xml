@@ -69,18 +69,12 @@
             android:id="@+id/weather_area"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content">
-            <TextView
-                android:textSize="20sp"
-                android:textColor="#FF0F172A"
-                android:shadowColor="#400F172A"
-                android:shadowDx="0"
-                android:shadowDy="1"
-                android:shadowRadius="2.5"
+            <ImageView
                 android:id="@+id/w_icon"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:maxLines="1" />
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="@null" />
             <TextView
                 android:textSize="28sp"
                 android:textStyle="bold"

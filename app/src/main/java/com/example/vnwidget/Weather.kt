@@ -127,18 +127,18 @@ object Weather {
         }
     }
 
-    fun icon(code: Int): String = when (code) {
-        0 -> "\u2600\uFE0F"
-        1, 2 -> "\u26C5"
-        3 -> "\u2601\uFE0F"
-        45, 48 -> "\uD83C\uDF2B\uFE0F"
-        in 51..57 -> "\uD83C\uDF26\uFE0F"
-        in 61..67 -> "\uD83C\uDF27\uFE0F"
-        in 71..77 -> "\u2744\uFE0F"
-        in 80..82 -> "\uD83C\uDF26\uFE0F"
-        85, 86 -> "\u2744\uFE0F"
-        in 95..99 -> "\u26C8\uFE0F"
-        else -> "\uD83C\uDF21\uFE0F"
+    fun iconRes(code: Int): Int = when (code) {
+        0 -> R.drawable.ic_wx_sun
+        1, 2 -> R.drawable.ic_wx_partly
+        3 -> R.drawable.ic_wx_cloud
+        45, 48 -> R.drawable.ic_wx_fog
+        in 51..57 -> R.drawable.ic_wx_drizzle
+        in 61..67 -> R.drawable.ic_wx_rain
+        in 71..77 -> R.drawable.ic_wx_snow
+        in 80..82 -> R.drawable.ic_wx_drizzle
+        85, 86 -> R.drawable.ic_wx_snow
+        in 95..99 -> R.drawable.ic_wx_storm
+        else -> R.drawable.ic_wx_partly
     }
 
     fun desc(code: Int): String = when (code) {
