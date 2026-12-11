@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Upper celestial dial arc (safe zone: x 27.5..80.5, y 30.8..77.5) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31.5,58 A22.5,22.5 0 0,1 76.5,58"
+        android:strokeWidth="1.1"
+        android:strokeColor="#4D93C5FD" />
+
+    <!-- Subtle intermediate degree dots along upper dial arc -->
+    <path
+        android:fillColor="#73BAE6FD"
+        android:pathData="M38.09,41.29a0.8,0.8 0,1,0 0,1.6a0.8,0.8 0,1,0 0,-1.6z" />
+    <path
+        android:fillColor="#73BAE6FD"
+        android:pathData="M48.18,35.47a0.8,0.8 0,1,0 0,1.6a0.8,0.8 0,1,0 0,-1.6z" />
+    <path
+        android:fillColor="#73BAE6FD"
+        android:pathData="M59.82,35.47a0.8,0.8 0,1,0 0,1.6a0.8,0.8 0,1,0 0,-1.6z" />
+    <path
+        android:fillColor="#73BAE6FD"
+        android:pathData="M69.91,41.29a0.8,0.8 0,1,0 0,1.6a0.8,0.8 0,1,0 0,-1.6z" />
+
+    <!-- 5 solar hour ticks on upper arc (210, 240, 270 noon, 300, 330 deg) -->
+    <path
+        android:pathData="M34.5,46.75 L31.5,45.0"
+        android:strokeWidth="1.8"
+        android:strokeColor="#CCBAE6FD"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M42.75,38.5 L41.0,35.5"
+        android:strokeWidth="1.8"
+        android:strokeColor="#E6BAE6FD"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,34.8 L54,30.8"
+        android:strokeWidth="2.4"
+        android:strokeColor="#FFFDE047"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M65.25,38.5 L67.0,35.5"
+        android:strokeWidth="1.8"
+        android:strokeColor="#E6BAE6FD"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M73.5,46.75 L76.5,45.0"
+        android:strokeWidth="1.8"
+        android:strokeColor="#CCBAE6FD"
+        android:strokeLineCap="round" />
+
+    <!-- Rising sun semicircle above horizon -->
+    <path android:pathData="M39.5,58 A14.5,14.5 0 0,1 68.5,58 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="60"
+                android:startX="54"
+                android:startY="41"
+                android:type="linear">
+                <item android:color="#FFFEF08A" android:offset="0.0" />
+                <item android:color="#FFF59E0B" android:offset="0.55" />
+                <item android:color="#FFEA580C" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Sundial cast shadow wedge below horizon -->
+    <path android:pathData="M54,58 L40.5,76.5 L51.5,77.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="43"
+                android:endY="78"
+                android:startX="54"
+                android:startY="58"
+                android:type="linear">
+                <item android:color="#A6020617" android:offset="0.0" />
+                <item android:color="#14020617" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Warm sun reflection shimmer lines below horizon -->
+    <path
+        android:pathData="M42.5,63.5 L65.5,63.5"
+        android:strokeWidth="2.2"
+        android:strokeColor="#B8FCD34D"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M46.5,69.0 L61.5,69.0"
+        android:strokeWidth="2.0"
+        android:strokeColor="#85F59E0B"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M50.5,74.2 L57.5,74.2"
+        android:strokeWidth="1.8"
+        android:strokeColor="#57F59E0B"
+        android:strokeLineCap="round" />
+
+    <!-- Crisp horizon line -->
+    <path
+        android:pathData="M27.5,58 L80.5,58"
+        android:strokeWidth="2.0"
+        android:strokeColor="#FFFEF3C7"
+        android:strokeLineCap="round" />
+
+    <!-- Sundial gnomon pointer: shadow facet + lit facet -->
+    <path
+        android:fillColor="#6B1E293B"
+        android:pathData="M54,58 L63.5,38.8 L51.4,58 Z" />
+    <path android:pathData="M54,58 L63.5,38.8 L57.5,58 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="64"
+                android:endY="59"
+                android:startX="54"
+                android:startY="36"
+                android:type="linear">
+                <item android:color="#FFFFFFFF" android:offset="0.0" />
+                <item android:color="#FFCBD5E1" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Center horizon pivot -->
+    <path
+        android:fillColor="#FFFFFBEB"
+        android:pathData="M54,55.8a2.2,2.2 0,1,0 0,4.4a2.2,2.2 0,1,0 0,-4.4z" />
+</vector>

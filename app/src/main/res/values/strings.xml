@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nhật Thời</string>
+    <string name="widget_4x2_label">Nhật Thời 4x2</string>
+    <string name="widget_4x1_label">Nhật Thời 4x1</string>
+    <string name="widget_2x1_label">Nhật Thời 2x1</string>
+    <string name="app_desc">Đồng hồ, lịch âm, thời tiết</string>
+</resources>

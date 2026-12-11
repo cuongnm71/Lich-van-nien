@@ -1,0 +1,59 @@
+# Gradle
+.gradle/
+build/
+app/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Kotlin
+.kotlin/
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+/local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Built application files & signing
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.jks
+*.keystore
+*.pem
+*.p12
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs, profiling & temporary files
+*.log
+*.hprof
+*.tmp
+*.bak
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Stray unpacked APK artifacts at repository root
+/AndroidManifest.xml
+/resources.arsc
+/META-INF/
+/kotlin/
+/res/
+
+# Local AI assistant rules & caches
+GEMINI.md
+.agents/
+.claude/
+graphify-out/
+

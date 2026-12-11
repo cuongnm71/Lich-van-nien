@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Deep astronomical dawn sky gradient -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="96"
+                android:startX="54"
+                android:startY="12"
+                android:type="linear">
+                <item android:color="#FF0F172A" android:offset="0.0" />
+                <item android:color="#FF1E3A8A" android:offset="0.48" />
+                <item android:color="#FF1D4ED8" android:offset="0.68" />
+                <item android:color="#FF0B1120" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Warm sunrise radial glow behind horizon -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="58"
+                android:gradientRadius="34"
+                android:type="radial">
+                <item android:color="#8CF59E0B" android:offset="0.0" />
+                <item android:color="#24F59E0B" android:offset="0.55" />
+                <item android:color="#00F59E0B" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Lower sundial ground plane -->
+    <path
+        android:fillColor="#D10B1228"
+        android:pathData="M0,58h108v50h-108z" />
+</vector>
