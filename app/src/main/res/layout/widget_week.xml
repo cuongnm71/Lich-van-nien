@@ -46,7 +46,7 @@
                 android:singleLine="true"
                 android:maxLines="1" />
             <TextView
-                android:textSize="14.5sp"
+                android:textSize="9.5sp"
                 android:textStyle="bold"
                 android:textColor="#FF0F172A"
                 android:id="@+id/d0_d"
@@ -58,8 +58,8 @@
                 android:maxLines="1" />
             <ImageView
                 android:id="@+id/d0_l"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:scaleType="fitCenter"
                 android:contentDescription="@null" />
             <TextView
@@ -97,7 +97,7 @@
                 android:singleLine="true"
                 android:maxLines="1" />
             <TextView
-                android:textSize="14.5sp"
+                android:textSize="9.5sp"
                 android:textStyle="bold"
                 android:textColor="#FF0F172A"
                 android:id="@+id/d1_d"
@@ -109,8 +109,8 @@
                 android:maxLines="1" />
             <ImageView
                 android:id="@+id/d1_l"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:scaleType="fitCenter"
                 android:contentDescription="@null" />
             <TextView
@@ -148,7 +148,7 @@
                 android:singleLine="true"
                 android:maxLines="1" />
             <TextView
-                android:textSize="14.5sp"
+                android:textSize="9.5sp"
                 android:textStyle="bold"
                 android:textColor="#FF0F172A"
                 android:id="@+id/d2_d"
@@ -160,8 +160,8 @@
                 android:maxLines="1" />
             <ImageView
                 android:id="@+id/d2_l"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:scaleType="fitCenter"
                 android:contentDescription="@null" />
             <TextView
@@ -199,7 +199,7 @@
                 android:singleLine="true"
                 android:maxLines="1" />
             <TextView
-                android:textSize="14.5sp"
+                android:textSize="9.5sp"
                 android:textStyle="bold"
                 android:textColor="#FF0F172A"
                 android:id="@+id/d3_d"
@@ -211,8 +211,8 @@
                 android:maxLines="1" />
             <ImageView
                 android:id="@+id/d3_l"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:scaleType="fitCenter"
                 android:contentDescription="@null" />
             <TextView
@@ -250,7 +250,7 @@
                 android:singleLine="true"
                 android:maxLines="1" />
             <TextView
-                android:textSize="14.5sp"
+                android:textSize="9.5sp"
                 android:textStyle="bold"
                 android:textColor="#FF0F172A"
                 android:id="@+id/d4_d"
@@ -262,8 +262,8 @@
                 android:maxLines="1" />
             <ImageView
                 android:id="@+id/d4_l"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:scaleType="fitCenter"
                 android:contentDescription="@null" />
             <TextView
@@ -301,7 +301,7 @@
                 android:singleLine="true"
                 android:maxLines="1" />
             <TextView
-                android:textSize="14.5sp"
+                android:textSize="9.5sp"
                 android:textStyle="bold"
                 android:textColor="#FF0F172A"
                 android:id="@+id/d5_d"
@@ -313,8 +313,8 @@
                 android:maxLines="1" />
             <ImageView
                 android:id="@+id/d5_l"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:scaleType="fitCenter"
                 android:contentDescription="@null" />
             <TextView
@@ -352,7 +352,7 @@
                 android:singleLine="true"
                 android:maxLines="1" />
             <TextView
-                android:textSize="14.5sp"
+                android:textSize="9.5sp"
                 android:textStyle="bold"
                 android:textColor="#FF0F172A"
                 android:id="@+id/d6_d"
@@ -364,8 +364,8 @@
                 android:maxLines="1" />
             <ImageView
                 android:id="@+id/d6_l"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:scaleType="fitCenter"
                 android:contentDescription="@null" />
             <TextView
